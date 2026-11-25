@@ -12,9 +12,18 @@ Para baixar o jogo e jogar ele, clique no link abaixo:
 
 ---
 
+## ⭐ Novidades da Versão 2.0
+
+* Padronização das questões **Desafio Extra** para **4 alternativas**
+* Progressão de dificuldade garantida na fase principal
+* Adição do **Botão Parar** no Jogo Principal
+
+---
+
 ## 🎮 Funcionalidades do Jogo
 
-* **Banco de Perguntas Balanceado:** Sorteio dinâmico estruturado em 4 fáceis, 4 médias e 2 difíceis (total de 10 perguntas por partida).
+* **Como Jogar:** Sorteio dinâmico estruturado em **4 fáceis**, **4 médias** e **2 difíceis** (total de 10 perguntas por partida) e **4 alternativas por questão** (`A`, `B`, `C` e `D`).
+* **Botão Parar**: permite encerrar a rodada conforme as regras do jogo.
 * **Cronômetro:** 2 minutos (120 segundos) para pensar e responder a cada questão.
 * **Ajudas Exclusivas:**
   * **-2:** Elimina duas alternativas incorretas.
