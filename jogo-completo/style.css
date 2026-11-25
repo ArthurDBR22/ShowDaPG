@@ -27,6 +27,7 @@ body {
     border-radius: 16px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
     text-align: center;
+    position: relative;
 }
 
 .quiz-layout {
@@ -114,7 +115,7 @@ body {
     color: #ffd700;
 }
 
-/* Layout em Grid/Flex para o Bloco Principal e Ajudas */
+/* Layout em Grid/Flex para o Bloco Principal e Barra Lateral */
 .game-content-wrapper {
     display: flex;
     gap: 1.5rem;
@@ -181,7 +182,37 @@ body {
     cursor: not-allowed;
 }
 
-/* Sidebar de Ajudas */
+/* Botão Pular no Final do Bloco do Desafio Extra */
+.extra-skip-footer {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 0.2rem;
+}
+
+.btn-extra-skip {
+    background-color: #3a5a8c;
+    color: #ffffff;
+    border: 2px solid #6495ed;
+    padding: 0.85rem 1.3rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-extra-skip:hover:not(:disabled) {
+    background-color: #4c74b3;
+    transform: translateY(-1px);
+}
+
+.btn-extra-skip:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Sidebar Dividida: Ajudas em Cima / Parar em Baixo */
 .help-sidebar {
     flex: 1;
     background-color: #22223b;
@@ -189,8 +220,15 @@ body {
     padding: 1.2rem;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    justify-content: space-between;
+    gap: 1.5rem;
     border: 2px solid #33334d;
+}
+
+.sidebar-top-helps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
 }
 
 .help-sidebar h3 {
@@ -224,6 +262,34 @@ body {
     cursor: not-allowed;
 }
 
+.sidebar-bottom-stop {
+    border-top: 1px solid #33334d;
+    padding-top: 1rem;
+}
+
+.btn-stop {
+    background-color: #b83b3b;
+    color: white;
+    border: none;
+    padding: 0.95rem 0.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+}
+
+.btn-stop:hover:not(:disabled) {
+    background-color: #d94e4e;
+}
+
+.btn-stop:disabled {
+    background-color: #2a2a3d;
+    color: #666;
+    cursor: not-allowed;
+}
+
 /* Mascote Dialog */
 #mascot-container {
     display: flex;
@@ -243,6 +309,44 @@ body {
 .dialog-box {
     font-size: 0.95rem;
     color: #e0e0f0;
+}
+
+/* Minitelas Sobrepostas na Tela do Jogo */
+.overlay-box {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(10, 10, 20, 0.92);
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 500;
+    padding: 1.5rem;
+}
+
+.overlay-card {
+    background-color: #1a1a2e;
+    border: 2px solid #ffd700;
+    border-radius: 14px;
+    padding: 2rem;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.overlay-card h2 {
+    color: #ffd700;
+    font-size: 1.45rem;
+    margin-bottom: 1rem;
+    line-height: 1.35;
+}
+
+.overlay-sub {
+    color: #d0d0e8;
+    font-size: 1rem;
+    margin-bottom: 1.2rem;
+    line-height: 1.45;
 }
 
 /* Modais (Tutorial e Fórmulas) */

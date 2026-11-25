@@ -1,3 +1,4 @@
+--Show da P.G.--
 Fácil:
 1. Qual é a razão da P.G. (3, 6, 12, 24)?
     resposta - 6/3 = 2, logo, a)2
@@ -39,3 +40,31 @@ Difícil:
     resposta - d = l x raiz de 2, ln+1 = d/2 = ln x raiz de 2/2. An+1 = (ln+1)^2 = ((ln x raiz de 2)/2)^2 = l^2n x 2/4 = 1/2 x l^2n = 1/2 x An. S = A1/1-q => S = 1/1-(1/2) = 1/(1/2) = 2cm2, logo a)2cm2
 6. Um investidor aplica R$ 1.000,00 em um fundo que rende juros compostos de 10% ao ano. O montante acumulado por esse investidor ao final de cada ano, a partir do momento da aplicação (ano 0, ano 1, ano 2, ..., ano n), forma qual tipo de sequência matemática e qual é a sua razão?
     resposta - M = C x (1 + i)^t => M1 = 1000 + (1000 x 0,10) = 1000 x 1,10 = 1100 => M2 = 1100 + (1100 x 0,10) = 1100 x 1,10 = 1210 => M3 = 1210 + (1210 x 0,10) = 1210 x 1,10 = 1331. É PA ou PG?: 1100 - 1000 = 100, 1210 - 1100 = 110(como a diferença mudou, não é PA); 1100/100 = 1,10, 1210/1100 = 1,10, 1331/1210 = 1,10(como a razão é constante, é uma PG). Sendo assim, q = 1,10 ou q = 1,1 e é uma PG, logo c)Uma PG de razão 1,1
+
+--Desafio extra--
+1. Em uma sequência de números inteiros positivos, cada termo, a partir do terceiro, é o produto dos dois termos anteriores. O quinto termo da sequência é 3200. Qual é o primeiro termo da sequência?
+    resposta - a, b, a * b^2, a^2 * b^3 = 3200; 3200 = 2^7 * 5^2 ou a * b * a * b^2 = 3200; (2*5) * b * (2*5) * b^2 = 3200; (2^2 * 5) * b * (2^2 * 5) * b^2 = 3200; 20 * 2 * 20 * 2^2 = 3200; a4 = a * b^2 = 80 => a3 = a * b = 40 => a2 = b = 2 => a1 = a = 20
+2. Numa progressão geométrica de quatro termos positivos, a soma dos dois primeiros é 1 e a soma dos dois últimos é 9. Calcule a razão dessa progressão.
+    resposta - {a1 + a2 = 1; a3 + a4 = 9 => {a + a * q = 1; a * q^2 + a * q^3 = 9 => {a * (1 + q) = 1; a * q^2 * (1 + q) = 9. a * q^2 * (1 + q)/a * (1 + q) = 9/1 => q^2 = 9 => q = +- 3
+3. Um carro, cujo preço à vista é R$ 24.000,00, pode ser adquirido dando-se uma entrada e o restante em 5 parcelas que se encontram em progressão geométrica. Um cliente que optou por esse plano, ao pagar a entrada, foi informado que a segunda parcela seria de R$ 4.000,00 e a quarta parcela de R$ 1.000,00. Quanto esse cliente pagou de entrada na aquisição desse carro?
+    resposta - a2 = 4000; a4 = 1000; a4 = a2 * q^4-2; 1000 = 4000 * q^2; 1000/4000 = q^2; 1/4 = q^2; q = raiz de 1/4; q = 1/2; a2 = a1 * q^2-1; 4000 = a1 * (1/2)^1; 4000 = a1 * 1/2; a1 = 4000 * 2; a1 = 8000; x + 8000 + 4000 + 2000 + 1000 + 500 = 24000; x + 15500 = 24000; x = 24000 - 15500 = 8500
+4. A sequência (1, 2, 4, 8, 16, ...) é uma progressão geométrica. Qual é o valor da soma dos 10 primeiros termos dessa progressão?
+    resposta - q = a3/a2 = 2/1 = 2; sn = a1 * (q^n - 1)/q - 1 => s10 = 1 * (2^10 - 1)/2 - 1; s10 = 1024 - 1/1 = 1023
+5. Sabendo-se que o segundo termo de certa progressão geométrica é igual a 12 e que o sexto termo é igual a 3.072, qual a razão dessa progressão?
+    resposta - an = ak * q^n-k; 3072 = 12 * q^6-2; q^4 = 3072/12; q^4 = 256; q = +- 4
+6. Uma progressão geométrica decrescente é tal que seu sexto termo é igual a 0,256. Se a razão dessa progressão é igual a 0,4, a soma de seus três primeiros termos é igual a:
+    resposta - a6 = a1 * q^5; 0,256 = a1 * (0,4)^5; 0,256 = 256/1000; 0,4 = 4/10; (0,4)^5 = (4/10)^5 = 1024/100000; 256/1000 = a1 * 1024/100000; a1 = 256/1000 * 100000/1024; a1 = 100/4 = 25; a1 = 25, a2 = 25 * 0,4 = 10, a3 = 10 * 0,4 = 4 => s = 25 + 10 + 4 = 39
+7. Quantos são os elementos de uma progressão geométrica composta apenas de números inteiros, de termo inicial 256 e razão 0,5?
+    resposta - q = 0,5 ou 1/2; a1 = 256, a2 = 128, a3 = 64, a4 = 32, a5 = 16, a6 = 8, a7 = 4, a8 = 2, a9 = 1; Após isso, 0,5 não é inteiro, então acaba em 9 termos
+8. Durante a pandemia de covid-19, percebeu-se que o número de pessoas contaminadas aumentava como uma progressão geométrica de razão 1,5 em uma semana para a outra na cidade de Mozarlândia. Se em um determinado dia há 120 habitantes contaminados, supondo que a progressão seja mantida, na quarta semana o número de contaminados será igual a:
+    resposta - a4 = 120 * 1,5^4-1 = 120 * 1,5^3 = 120 * 3,375 = 405
+9. Em uma fábrica de automóveis foram produzidos 200 carros no mês de fevereiro. Em junho do mesmo ano, foram produzidos 3.200 carros. Sendo que a quantidade de carros produzidos entre fevereiro e junho formam uma progressão geométrica crescente, a produção de carros no mês de abril desse mesmo ano foi de:
+    resposta - a5 = a1 * q^5-1 => 3200 = 200 * q^4; q^4 = 3200/200 => q^4 = 16 => q = raiz quarta de 16 = +- 2; a3 = a1 * q^3-1 = 200 * 2^2 = 200 * 4 = 800
+10. Dada a sequência (-3, 9, -27, ...), que forma uma progressão geométrica, o sétimo termo dessa progressão é:
+    resposta - q = 9/-3 = -3; a7 = -3 * (-3)^7-1 = -3 * (-3)^6 = -3 * 729 = -2187
+11. Em um recipiente com a forma de um paralelepípedo retângulo com 40 cm de comprimento, 25 cm de largura e 20 cm de altura, foram depositadas, em etapas, pequenas esferas, cada uma com volume igual a 0,5 cm3. Na primeira etapa, depositou-se uma esfera; na segunda, duas; na terceira, quatro; e assim sucessivamente, dobrando-se o número de esferas a cada etapa.
+Admita que, quando o recipiente está cheio, o espaço vazio entre as esferas é desprezível.
+Considerando 210 = 1000, o menor número de etapas necessárias para que o volume total de esferas seja maior do que o volume do recipiente é:
+    resposta - vrec = 40 * 25 * 20 = 20000cm3; n * 0,5 > 20000 => n > 20000/0,5 => n > 40000; sn = 1 * (2^n - 1)/2 - 1 = 2^n - 1; 2^n - 1 > 40000 => 2^n > 40001; para n = 15: 2^15 = 2^10 * 2^5 =~ 1000 * 32 = 32000; para n = 16: 2^16 = 2^10 * 2^6 =~ 1000 * 64 = 64000 ou seja, é necessário 16 etapas para ser maior que o volume do recipiente
+12. O número de bactérias de uma colônia dobra a cada dia que passa. Supondo que uma colônia tinha inicialmente 100 mil bactérias, o número de bactérias que haverá após 5 dias será de:
+    resposta - a5 = 100000 * 2^5-1 = 100000 * 2^4 = 100000 * 16 = 1600000

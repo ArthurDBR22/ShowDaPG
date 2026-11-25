@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Show da P.G.</title>
+    <title>Show da P.G. - v2.0</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,29 +11,36 @@
     <!-- Menu Principal -->
     <div id="menu-screen" class="screen">
         <h1 class="title">SHOW DA P.G.</h1>
-        <p class="subtitle">Desafio de Progressão Geométrica</p>
+        <p class="subtitle">Versão 2.0 • Desafio de Progressão Geométrica</p>
         <button id="btn-jogar" class="btn primary">INICIAR JOGO</button>
         <button id="btn-tutorial" class="btn secondary">COMO JOGAR (TUTORIAL)</button>
         <button id="btn-sair" class="btn secondary">SAIR</button>
     </div>
 
-    <!-- Modal de Tutorial (2 Páginas) -->
+    <!-- Modal de Tutorial (3 Páginas) -->
     <div id="tutorial-modal" class="modal hidden">
         <div class="modal-content">
             <h2>Como Jogar - Show da P.G.</h2>
             <div id="tutorial-page-1" class="tutorial-page">
-                <p><strong>Página 1 de 2: Dinâmica do Jogo e Ajudas</strong></p>
-                <p>• O jogo apresenta <strong>10 perguntas aleatórias</strong> sobre Progressão Geométrica (divididas entre fáceis, médias e difíceis).</p>
-                <p>• As alternativas aparecem em destaque na tela principal em botões grandes para facilitar a escolha.</p>
-                <p>• Na lateral da tela, você conta com <strong>3 ajudas exclusivas</strong>:</p>
+                <p><strong>Página 1 de 3: Dinâmica do Jogo e Ajudas</strong></p>
+                <p>• O jogo apresenta <strong>10 perguntas aleatórias</strong> sobre Progressão Geométrica (4 fáceis, 4 médias e 2 difíceis).</p>
+                <p>• As alternativas aparecem em destaque no bloco principal em botões grandes.</p>
+                <p>• Na barra lateral superior, você conta com <strong>3 ajudas exclusivas</strong>:</p>
                 <p style="margin-left: 15px;">- <strong>-2</strong>: Elimina duas alternativas incorretas.</p>
-                <p style="margin-left: 15px;">- <strong>Sir Cuitos</strong>: Revela a resposta correta (o mascote só fala na 1ª pergunta ou quando chamado!).</p>
-                <p style="margin-left: 15px;">- <strong>Pular</strong>: Você tem até <strong>3 pulos</strong> disponíveis para trocar de pergunta.</p>
+                <p style="margin-left: 15px;">- <strong>Sir Cuitos</strong>: Revela a resposta correta (fala na 1ª pergunta ou quando chamado).</p>
+                <p style="margin-left: 15px;">- <strong>Pular</strong>: Até <strong>3 pulos</strong> para trocar a pergunta atual por outra do banco.</p>
             </div>
             <div id="tutorial-page-2" class="tutorial-page hidden">
-                <p><strong>Página 2 de 2: Tempo e Ferramentas</strong></p>
-                <p>• <strong>Tempo:</strong> Você tem exatamente <strong>2 minutos (120 segundos)</strong> para responder a cada pergunta do desafio.</p>
-                <p>• <strong>Caderno de Fórmulas:</strong> No canto superior esquerdo da tela do jogo, há um botão permanente contendo todas as fórmulas essenciais de P.G., geometria e juros para te auxiliar nas contas!</p>
+                <p><strong>Página 2 de 3: Tempo, Parar e Ferramentas</strong></p>
+                <p>• <strong>Tempo:</strong> Você tem <strong>2 minutos (120 segundos)</strong> por pergunta na fase principal.</p>
+                <p>• <strong>Botão Parar:</strong> Fica na parte inferior da barra lateral para encerrar a tentativa conforme as regras do jogo.</p>
+                <p>• <strong>Caderno de Fórmulas:</strong> No canto superior esquerdo, reúne as fórmulas de P.G., geometria e juros para consulta.</p>
+            </div>
+            <div id="tutorial-page-3" class="tutorial-page hidden">
+                <p><strong>Página 3 de 3: Resumo do Desafio Extra</strong></p>
+                <p>• Desbloqueado ao concluir as <strong>10 perguntas</strong> da fase principal ou após concluir <strong>5 perguntas</strong> ao clicar em <strong>Parar</strong> ou errar a partir da 6ª questão.</p>
+                <p>• Sorteia <strong>4 questões aleatórias</strong> de um banco de 12, com <strong>10 minutos</strong> no total, <strong>sem ajudas</strong> e exigindo <strong>4 acertos sem errar</strong>.</p>
+                <p>• Ao final do bloco da questão, o botão <strong>Pular</strong> percorre em ciclo <strong>apenas as perguntas ainda não respondidas</strong>.</p>
             </div>
             <div class="modal-buttons">
                 <button id="btn-tutorial-prev" class="btn secondary" style="display: none;">Anterior</button>
@@ -72,10 +79,10 @@
             </div>
         </div>
 
-        <!-- Layout Central: Bloco Principal (Esquerda) + Barra de Ajudas (Direita) -->
+        <!-- Layout Central: Bloco Principal (Esquerda) + Barra Lateral Dividida (Direita) -->
         <div class="game-content-wrapper">
             
-            <!-- Bloco Principal (Pergunta + Respostas + Mascote) -->
+            <!-- Bloco Principal (Pergunta + Respostas + Mascote + Pular do Extra no Final do Bloco) -->
             <div class="main-quiz-block">
                 <div id="question-container">
                     <h2 id="question-text">Carregando pergunta...</h2>
@@ -95,16 +102,47 @@
                         Sir Cuitos: 'Olá estudante! Pronto para o desafio de P.G.?'
                     </div>
                 </div>
+
+                <!-- Botão Pular no Final do Bloco (Ativo no Desafio Extra) -->
+                <div id="extra-skip-footer" class="extra-skip-footer hidden">
+                    <button id="btn-extra-pular" class="btn-extra-skip">⏭️ Pular para a próxima não respondida</button>
+                </div>
             </div>
 
-            <!-- Barra Lateral de Ajudas -->
+            <!-- Barra Lateral Dividida: Ajudas em Cima / Botão Parar em Baixo -->
             <div class="help-sidebar">
-                <h3>Ajudas</h3>
-                <button id="btn-menos-dois" class="btn-help">-2 (Eliminar 2)</button>
-                <button id="btn-sir-cuitos" class="btn-help">🤖 Sir Cuitos</button>
-                <button id="btn-pula" class="btn-help">⏭️ Pular (3)</button>
+                <div class="sidebar-top-helps">
+                    <h3>Ajudas</h3>
+                    <button id="btn-menos-dois" class="btn-help">-2 (Eliminar 2)</button>
+                    <button id="btn-sir-cuitos" class="btn-help">🤖 Sir Cuitos</button>
+                    <button id="btn-pula" class="btn-help">⏭️ Pular (3)</button>
+                </div>
+
+                <div class="sidebar-bottom-stop">
+                    <button id="btn-parar" class="btn-stop">🛑 PARAR</button>
+                </div>
             </div>
 
+        </div>
+
+        <!-- Minitela Sobreposta ao Acertar Pergunta (Timer Pausado) -->
+        <div id="correct-overlay" class="overlay-box hidden">
+            <div class="overlay-card">
+                <h2>Parabéns, você acertou! Pronto para a próxima?</h2>
+                <button id="btn-continuar" class="btn primary">CONTINUAR</button>
+            </div>
+        </div>
+
+        <!-- Minitela de Convite do Desafio Extra (Timer Pausado) -->
+        <div id="extra-invite-overlay" class="overlay-box hidden">
+            <div class="overlay-card">
+                <h2>Você desbloqueou o desafio extra? Quer jogar?</h2>
+                <p class="overlay-sub">Desafio Extra: 10 minutos para acertar 4 perguntas sem errar nenhuma e sem ajudas!</p>
+                <div class="modal-buttons">
+                    <button id="btn-extra-sim" class="btn primary">SIM</button>
+                    <button id="btn-extra-nao" class="btn secondary">NÃO</button>
+                </div>
+            </div>
         </div>
     </div>
 
