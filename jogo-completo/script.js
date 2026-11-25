@@ -38,7 +38,7 @@ const bancoDesafioExtra = [
     },
     {
         pergunta: "Um carro, cujo preço à vista é R$ 24.000,00, pode ser adquirido dando-se uma entrada e o restante em 5 parcelas que se encontram em progressão geométrica. Um cliente que optou por esse plano, ao pagar a entrada, foi informado que a segunda parcela seria de R$ 4.000,00 e a quarta parcela de R$ 1.000,00. Quanto esse cliente pagou de entrada na aquisição desse carro?",
-        opcoes: ["R$ 1.500,00", "R$ 4.000,00", "R$ 8.500,00", "R$ 16.500,00"],
+        opcoes: ["R$ 1.000,00", "R$ 4.000,00", "R$ 8.000,00", "R$ 16.000,00"],
         correta: 2
     },
     {
@@ -250,31 +250,26 @@ function iniciarJogo() {
     btnParar.disabled = false;
     btnPula.textContent = `⏭️ Pular (${pulosRestantes})`;
 
+    // Embaralha cada banco separadamente e monta a partida em ordem progressiva:
+    // posições 0..3 -> fáceis (4) | posições 4..7 -> médias (4) | posições 8..9 -> difíceis (2)
     let f = shuffle([...bancoPerguntas.facil]);
     let m = shuffle([...bancoPerguntas.medio]);
     let d = shuffle([...bancoPerguntas.dificil]);
 
-    perguntasPartida = [];
-    backupPerguntas.facil = [];
-    backupPerguntas.medio = [];
-    backupPerguntas.dificil = [];
+    const faceisSorteadas = f.slice(0, 4).map(q => ({ ...q, diff: 'facil' }));
+    const mediasSorteadas = m.slice(0, 4).map(q => ({ ...q, diff: 'medio' }));
+    const dificeisSorteadas = d.slice(0, 2).map(q => ({ ...q, diff: 'dificil' }));
 
-    for (let i = 0; i < f.length; i++) {
-        if (i < 4) perguntasPartida.push({ ...f[i], diff: 'facil' });
-        else backupPerguntas.facil.push({ ...f[i], diff: 'facil' });
-    }
+    backupPerguntas.facil = f.slice(4).map(q => ({ ...q, diff: 'facil' }));
+    backupPerguntas.medio = m.slice(4).map(q => ({ ...q, diff: 'medio' }));
+    backupPerguntas.dificil = d.slice(2).map(q => ({ ...q, diff: 'dificil' }));
 
-    for (let i = 0; i < m.length; i++) {
-        if (i < 4) perguntasPartida.push({ ...m[i], diff: 'medio' });
-        else backupPerguntas.medio.push({ ...m[i], diff: 'medio' });
-    }
+    perguntasPartida = [
+        ...faceisSorteadas,
+        ...mediasSorteadas,
+        ...dificeisSorteadas
+    ];
 
-    for (let i = 0; i < d.length; i++) {
-        if (i < 2) perguntasPartida.push({ ...d[i], diff: 'dificil' });
-        else backupPerguntas.dificil.push({ ...d[i], diff: 'dificil' });
-    }
-
-    shuffle(perguntasPartida);
     indiceAtual = 0;
     carregarPergunta();
 }
