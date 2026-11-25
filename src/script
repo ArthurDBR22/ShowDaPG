@@ -331,7 +331,6 @@ function atualizarDisplayTimer() {
 function verificarResposta(escolhida) {
     if (modoDesafioExtra) {
         if (escolhida === respostaCorretaAtual) {
-            clearInterval(timerInterval);
             questoesExtraRodada[indiceExtraAtual].respondida = true;
             acertosExtra++;
 
