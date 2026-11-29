@@ -51,6 +51,7 @@ body {
     font-size: 1.1rem;
     color: #a0a0c0;
     margin-bottom: 2rem;
+    line-height: 1.5;
 }
 
 .btn {
@@ -79,6 +80,27 @@ body {
 
 .btn.secondary:hover {
     background-color: #444466;
+}
+
+/* Link do Formulário do Google */
+.form-link-btn {
+    display: inline-block;
+    background-color: #2e8b57;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.95rem 1.4rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    border: 2px solid #3cb371;
+    transition: background 0.2s, transform 0.1s;
+    max-width: 420px;
+    width: 100%;
+}
+
+.form-link-btn:hover {
+    background-color: #3cb371;
+    transform: translateY(-2px);
 }
 
 /* Top Bar no Quiz */

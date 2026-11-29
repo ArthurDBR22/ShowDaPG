@@ -112,11 +112,13 @@ let pulosRestantes = 3;
 const menuScreen = document.getElementById('menu-screen');
 const quizScreen = document.getElementById('quiz-screen');
 const gameoverScreen = document.getElementById('gameover-screen');
+const feedbackScreen = document.getElementById('feedback-screen');
 
 const btnJogar = document.getElementById('btn-jogar');
 const btnTutorial = document.getElementById('btn-tutorial');
 const btnSair = document.getElementById('btn-sair');
 const btnReiniciar = document.getElementById('btn-reiniciar');
+const btnFeedbackContinuar = document.getElementById('btn-feedback-continuar');
 
 const tutorialModal = document.getElementById('tutorial-modal');
 const btnTutorialNext = document.getElementById('btn-tutorial-next');
@@ -160,6 +162,7 @@ btnSair.addEventListener('click', () => {
     alert("Para fechar, basta fechar a aba do seu navegador.");
 });
 btnReiniciar.addEventListener('click', aoClicarBotaoFinal);
+btnFeedbackContinuar.addEventListener('click', voltarAoMenuInicial);
 
 // Tutorial Navegação (3 Páginas)
 function atualizarPaginasTutorial() {
@@ -226,9 +229,26 @@ function shuffle(array) {
     return array;
 }
 
+function abrirTelaFeedback() {
+    acaoPendentePosExtra = null;
+    quizScreen.classList.add('hidden');
+    gameoverScreen.classList.add('hidden');
+    menuScreen.classList.add('hidden');
+    feedbackScreen.classList.remove('hidden');
+}
+
+function voltarAoMenuInicial() {
+    acaoPendentePosExtra = null;
+    feedbackScreen.classList.add('hidden');
+    gameoverScreen.classList.add('hidden');
+    quizScreen.classList.add('hidden');
+    menuScreen.classList.remove('hidden');
+}
+
 function iniciarJogo() {
     menuScreen.classList.add('hidden');
     gameoverScreen.classList.add('hidden');
+    feedbackScreen.classList.add('hidden');
     correctOverlay.classList.add('hidden');
     extraInviteOverlay.classList.add('hidden');
     extraSkipFooter.classList.add('hidden');
@@ -335,6 +355,7 @@ function verificarResposta(escolhida) {
             acertosExtra++;
 
             if (acertosExtra >= 4) {
+                clearInterval(timerInterval);
                 encerrarJogo(true, "Você acertou as 4 perguntas do Desafio Extra e venceu!");
             } else {
                 const proximoIdx = obterProximoIndiceNaoRespondido(indiceExtraAtual);
@@ -384,10 +405,7 @@ function recusarDesafioExtra() {
     extraInviteOverlay.classList.add('hidden');
 
     if (acaoPendentePosExtra === "conclusao_10") {
-        acaoPendentePosExtra = null;
-        quizScreen.classList.add('hidden');
-        gameoverScreen.classList.add('hidden');
-        menuScreen.classList.remove('hidden');
+        abrirTelaFeedback();
         return;
     }
 
@@ -405,13 +423,13 @@ function aoClicarBotaoFinal() {
         return;
     }
 
-    gameoverScreen.classList.add('hidden');
-    menuScreen.classList.remove('hidden');
+    abrirTelaFeedback();
 }
 
 function iniciarDesafioExtra() {
     extraInviteOverlay.classList.add('hidden');
     gameoverScreen.classList.add('hidden');
+    feedbackScreen.classList.add('hidden');
     quizScreen.classList.remove('hidden');
 
     acaoPendentePosExtra = null;
@@ -536,32 +554,27 @@ function encerrarJogo(vitoria, motivo = "", parouVoluntariamente = false, convid
     correctOverlay.classList.add('hidden');
     extraInviteOverlay.classList.add('hidden');
     extraSkipFooter.classList.add('hidden');
+    feedbackScreen.classList.add('hidden');
     quizScreen.classList.add('hidden');
     gameoverScreen.classList.remove('hidden');
 
     const titulo = document.getElementById('gameover-title');
     const mensagem = document.getElementById('gameover-message');
 
+    btnReiniciar.textContent = "CONTINUAR";
+
     if (vitoria) {
         titulo.textContent = "PARABÉNS! 🏆";
         mensagem.textContent = motivo || "Você gabaritou todas as 10 perguntas e venceu o Show da P.G.!";
         titulo.style.color = "#ffd700";
-        if (convidarExtraAoContinuar) {
-            acaoPendentePosExtra = "conclusao_10";
-            btnReiniciar.textContent = "CONTINUAR";
-        } else {
-            acaoPendentePosExtra = null;
-            btnReiniciar.textContent = "JOGAR NOVAMENTE";
-        }
+        acaoPendentePosExtra = convidarExtraAoContinuar ? "conclusao_10" : null;
     } else if (parouVoluntariamente) {
         acaoPendentePosExtra = null;
-        btnReiniciar.textContent = "JOGAR NOVAMENTE";
         titulo.textContent = "JOGO ENCERRADO";
         mensagem.textContent = `${motivo} Você encerrou a rodada com ${perguntasConcluidas} pergunta(s) concluída(s).`;
         titulo.style.color = "#ffd700";
     } else {
         acaoPendentePosExtra = null;
-        btnReiniciar.textContent = "JOGAR NOVAMENTE";
         titulo.textContent = "FIM DE JOGO";
         mensagem.textContent = `${motivo} Não foi desta vez, tente novamente para dominar a Progressão Geométrica!`;
         titulo.style.color = "#ff4d4d";
